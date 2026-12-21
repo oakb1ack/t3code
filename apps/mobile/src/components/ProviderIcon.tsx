@@ -179,8 +179,7 @@ export function ProviderInstanceIcon(props: {
   readonly badgePlacement?: "inline" | "corner";
   readonly surfaceClassName?: string;
 }) {
-  const { themeAppearance } = useAppearancePreferences();
-  const isDarkMode = themeAppearance === "dark";
+  const { themeVariables } = useAppearancePreferences();
   const size = props.size ?? 16;
   const accentColor = normalizeProviderAccentColor(props.accentColor);
   const tab = providerInstanceTabMetrics(size);
@@ -196,7 +195,7 @@ export function ProviderInstanceIcon(props: {
         borderRadius: tab.borderRadius + tab.ring,
         borderWidth: tab.ring,
         ...(props.surfaceColor ? { borderColor: props.surfaceColor } : {}),
-        backgroundColor: accentColor ?? (isDarkMode ? "#454545" : "#e4e4e7"),
+        backgroundColor: accentColor ?? themeVariables["--color-secondary"],
         alignItems: "center",
         justifyContent: "center",
         ...(corner ? {} : { marginLeft: -tab.overlap, marginBottom: -tab.drop }),
@@ -211,9 +210,7 @@ export function ProviderInstanceIcon(props: {
           letterSpacing: 0.3,
           color: accentColor
             ? providerAccentForegroundColor(accentColor)
-            : isDarkMode
-              ? "#ffffff"
-              : "#171717",
+            : themeVariables["--color-secondary-foreground"],
         }}
       >
         {props.badgeText ?? providerInstanceInitials(props.displayName)}

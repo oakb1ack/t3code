@@ -98,7 +98,6 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   readonly opacity?: number;
 }) {
   const theme = useTheme();
-  const isDarkMode = theme.appearance === "dark";
   if (!props.showBadge) {
     return (
       <ProviderIcon
@@ -132,7 +131,7 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
           justifyContent: "center",
         }}
         style={{
-          background: accentColor ?? (isDarkMode ? "#454545" : "#e4e4e7"),
+          background: accentColor ?? theme.secondaryFill,
           borderColor: theme.screen,
           cornerRadius: tab.borderRadius + tab.ring,
           ...(badgeDim ? { opacity: props.opacity } : {}),
@@ -143,11 +142,7 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
           lineHeight={tab.height}
           fontWeight="bold"
           color={
-            accentColor
-              ? providerAccentForegroundColor(accentColor)
-              : isDarkMode
-                ? "#ffffff"
-                : "#171717"
+            accentColor ? providerAccentForegroundColor(accentColor) : theme.secondaryFillForeground
           }
           numberOfLines={1}
           iosRenderer="label"
